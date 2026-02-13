@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question For You 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating emojis background */
+        .floating-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float-around 20s infinite ease-in-out;
+        }
+
+        @keyframes float-around {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -30px) rotate(90deg);
+            }
+            50% {
+                transform: translate(-20px, 20px) rotate(180deg);
+            }
+            75% {
+                transform: translate(40px, 10px) rotate(270deg);
+            }
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .step {
+            display: none;
+            padding: 3rem 2rem;
+            text-align: center;
+            min-height: 500px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff1744;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-family: 'Pacifico', cursive;
+            color: #ff1744;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Step 1: First Question */
+        .gif-container {
+            margin: 2rem auto;
+            width: 250px;
+            height: 250px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fd79a8 100%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .emoji-large {
+            font-size: 10rem;
+            animation: bounce-emoji 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce-emoji {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) scale(1.1);
+            }
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            color: #333;
+            margin: 2rem 0;
+            font-weight: 600;
+        }
+
+        button {
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(245, 87, 108, 0.6);
+        }
+
+        .no-btn {
+            background: #e0e0e0;
+            color: #666;
+            position: absolute;
+        }
+
+        /* Step 2: Love Meter */
+        .love-meter-container {
+            margin: 2rem auto;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .meter-label {
+            font-size: 1.5rem;
+            color: #ff1744;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .meter-bar {
+            width: 100%;
+            height: 40px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f093fb, #f5576c, #ff1744);
+            border-radius: 20px;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .meter-emoji {
+            font-size: 3rem;
+            margin: 1rem 0;
+        }
+
+        .slider {
+            width: 100%;
+            margin: 2rem 0;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 10px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ff1744;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(255, 23, 68, 0.5);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ff1744;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(255, 23, 68, 0.5);
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-top: 2rem;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Step 3: Final Question */
+        #noBtn {
+            transition: all 0.3s ease;
+        }
+
+        .escape-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 23, 68, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            z-index: 1000;
+            display: none;
+        }
+
+        /* Receipt */
+        .receipt {
+            background: white;
+            border: 2px dashed #333;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 350px;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            animation: printReceipt 1s ease-out;
+        }
+
+        @keyframes printReceipt {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .receipt::before,
+        .receipt::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: 
+                radial-gradient(circle, transparent 0%, transparent 50%, white 50%, white 100%) -5px 0/10px 10px repeat-x;
+        }
+
+        .receipt::before {
+            top: -10px;
+        }
+
+        .receipt::after {
+            bottom: -10px;
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 1px dashed #333;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .receipt-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .receipt-line {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .receipt-verdict {
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #333;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .stamp {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 2rem;
+            color: #ff1744;
+            font-weight: 700;
+            transform: rotate(-15deg);
+        }
+
+        /* Poem */
+        .poem-container {
+            max-height: 400px;
+            overflow-y: auto;
+            text-align: left;
+            padding: 1rem;
+            line-height: 1.9;
+            color: #333;
+        }
+
+        .poem-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .poem-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .poem-container::-webkit-scrollbar-thumb {
+            background: #ff1744;
+            border-radius: 10px;
+        }
+
+        .poem-line {
+            margin-bottom: 0.8rem;
+            font-style: italic;
+            animation: fadeInLine 0.8s ease-out both;
+        }
+
+        @keyframes fadeInLine {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .poem-stanza {
+            margin-bottom: 1.5rem;
+        }
+
+        .final-message {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #ff1744;
+            font-weight: 700;
+            margin-top: 2rem;
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .container {
+                padding: 2rem 1.5rem;
+                width: 95%;
+            }
+            
+            .step {
+                padding: 2rem 1rem;
+                min-height: auto;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            .subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                margin: 1.5rem 0;
+            }
+            
+            .gif-container {
+                width: 180px;
+                height: 180px;
+                margin: 1.5rem auto;
+            }
+            
+            .emoji-large {
+                font-size: 7rem;
+            }
+            
+            button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+                margin: 0.3rem;
+            }
+            
+            .escape-counter {
+                top: 10px;
+                right: 10px;
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            
+            .receipt {
+                padding: 1.5rem;
+                margin: 1.5rem auto;
+                max-width: 300px;
+                font-size: 0.85rem;
+            }
+            
+            .receipt-title {
+                font-size: 1rem;
+            }
+            
+            .receipt-line {
+                font-size: 0.8rem;
+            }
+            
+            .stamp {
+                font-size: 1.5rem;
+            }
+            
+            .poem-container {
+                max-height: 350px;
+                padding: 0.5rem;
+                font-size: 0.9rem;
+                line-height: 1.7;
+            }
+            
+            .final-message {
+                font-size: 1.1rem;
+                margin-top: 1.5rem;
+            }
+            
+            .floating-emoji {
+                font-size: 1.5rem;
+            }
+            
+            /* Make No button easier to see running away on mobile */
+            #noBtn {
+                font-size: 0.9rem;
+                padding: 0.6rem 1.5rem;
+            }
+        }
+
+        /* Tablet responsive */
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .container {
+                max-width: 550px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .gif-container {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .emoji-large {
+                font-size: 9rem;
+            }
+        }
+
+        /* Ensure touch targets are big enough on mobile */
+        @media (hover: none) and (pointer: coarse) {
+            button {
+                min-height: 44px;
+                min-width: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating emojis -->
+    <div class="floating-container" id="floatingContainer"></div>
+    
+    <!-- Escape counter -->
+    <div class="escape-counter" id="escapeCounter">
+        🏃‍♀️ Escape attempts: <span id="escapeCount">0</span>
+    </div>
+
+    <div class="container">
+        <!-- Step 1: Do you like me? -->
+        <div class="step active" id="step1">
+            <h1>Hey Beautiful! 💕</h1>
+            <p class="subtitle">I have something important to ask you...</p>
+            
+            <div class="gif-container">
+                <div class="emoji-large">🐹</div>
+            </div>
+            
+            <p class="question-text">Do you like me? 🥺</p>
+            
+            <div>
+                <button class="yes-btn" onclick="nextStep(2)">Yes! 💖</button>
+                <button class="yes-btn" onclick="nextStep(2)">Of course! 😊</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Love Meter -->
+        <div class="step" id="step2">
+            <h2>How much do you love me? 💗</h2>
+            <p class="subtitle">Move the slider to show me!</p>
+            
+            <div class="love-meter-container">
+                <div class="meter-emoji" id="meterEmoji">😊</div>
+                <div class="meter-bar">
+                    <div class="meter-fill" id="meterFill">0%</div>
+                </div>
+                <input type="range" min="0" max="100" value="0" class="slider" id="loveSlider">
+                <p class="meter-label" id="meterMessage">Move the slider! 👆</p>
+            </div>
+            
+            <button class="next-btn" onclick="nextStep(3)">Next ❤️</button>
+        </div>
+
+        <!-- Step 3: The Big Question -->
+        <div class="step" id="step3">
+            <h1>Will You Be My Valentine? 💕</h1>
+            <!-- <p class="subtitle">My beautiful, soft-hearted foodie ✨</p> -->
+            
+            <div class="gif-container">
+                <div class="emoji-large">🐹</div>
+            </div>
+            
+            <p class="question-text" id="pleadingText">Please say yes? 🥺</p>
+            
+            <div style="position: relative; min-height: 100px; margin-top: 2rem;">
+                <button class="yes-btn" onclick="sayYes()" style="position: relative; z-index: 10;">
+                    YES! 💖
+                </button>
+                <button class="no-btn" id="noBtn">
+                    No 😢
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4: Receipt -->
+        <div class="step" id="step4">
+            <h2>Yay! You said YES! 🎉</h2>
+            
+            <div class="gif-container">
+                <div class="emoji-large">🐹</div>
+            </div>
+            
+            <div class="receipt">
+                <div class="receipt-header">
+                    <div class="receipt-title">💌 VALENTINE RECEIPT 💌</div>
+                    <div style="font-size: 0.8rem;">━━━━━━━━━━━━━━━━━━</div>
+                </div>
+                
+                <div class="receipt-line">
+                    <span>Question:</span>
+                    <span>Be My Valentine?</span>
+                </div>
+                <div class="receipt-line">
+                    <span>Answer:</span>
+                    <span>YES ❤️</span>
+                </div>
+                <div class="receipt-line">
+                    <span>Escape Attempts:</span>
+                    <span id="finalEscapeCount">0</span>
+                </div>
+                <div class="receipt-line">
+                    <span>Date:</span>
+                    <span id="currentDate"></span>
+                </div>
+                
+                <div class="receipt-verdict" id="verdict">LOADING...</div>
+                <div class="stamp">OFFICIAL ✓</div>
+            </div>
+            
+            <button class="next-btn" onclick="nextStep(5)">Read My Heart 💌</button>
+        </div>
+
+        <!-- Step 5: Poem -->
+        <div class="step" id="step5">
+            <h2>For You, My Everything 💫</h2>
+            
+            <div class="poem-container">
+                <div class="poem-stanza">
+                    <div class="poem-line">You were never just a person in my story,</div>
+                    <div class="poem-line">you were the turning point my life was waiting for,</div>
+                    <div class="poem-line">like the moon pulling invisible tides within me,</div>
+                    <div class="poem-line">you moved parts of my soul I never knew existed.</div>
+                </div>
+
+                <div class="poem-stanza">
+                    <div class="poem-line">In my darkest nights when I lost myself completely,</div>
+                    <div class="poem-line">you became the quiet light I could still follow,</div>
+                    <div class="poem-line">not loud, not forceful, just endlessly present,</div>
+                    <div class="poem-line">holding me together when I was falling apart inside.</div>
+                </div>
+
+                <div class="poem-stanza">
+                    <div class="poem-line">Your strength is not noise, it is gravity,</div>
+                    <div class="poem-line">the kind that keeps entire galaxies from breaking,</div>
+                    <div class="poem-line">you carry storms in your chest yet speak like calm skies,</div>
+                    <div class="poem-line">and somehow make pain feel survivable.</div>
+                </div>
+
+                <div class="poem-stanza">
+                    <div class="poem-line">I have seen love, but never like yours,</div>
+                    <div class="poem-line">so patient, so real, so fiercely gentle,</div>
+                    <div class="poem-line">you loved me when I had nothing to offer but scars,</div>
+                    <div class="poem-line">and still called me worthy with your eyes full of belief.</div>
+                </div>
+
+                <div class="poem-stanza">
+                    <div class="poem-line">You are moonlight stitched into human form,</div>
+                    <div class="poem-line">stars must feel jealous of the way you glow,</div>
+                    <div class="poem-line">there are galaxies hidden in your silence,</div>
+                    <div class="poem-line">and I keep getting lost inside your universe.</div>
+                </div>
+
+                <div class="poem-stanza">
+                    <div class="poem-line">You didn't just inspire me, you rebuilt me,</div>
+                    <div class="poem-line">piece by piece, breath by breath, without asking credit,</div>
+                    <div class="poem-line">when I was drowning in my own doubts and fears,</div>
+                    <div class="poem-line">you became the shore that refused to leave me behind.</div>
+                </div>
+
+                <div class="poem-stanza">
+                    <div class="poem-line">And my soft-hearted, beautiful little foodie,</div>
+                    <div class="poem-line">even in the vastness of cosmic wonders, you shine warmer,</div>
+                    <div class="poem-line">in shared bites, stolen laughs and simple moments with you,</div>
+                    <div class="poem-line">I have tasted a happiness no universe could design.</div>
+                </div>
+
+                <div class="poem-stanza">
+                    <div class="poem-line">You are closest to my heartbeat beyond distance,</div>
+                    <div class="poem-line">closest to my thoughts even in silence,</div>
+                    <div class="poem-line">closest to my soul where no one else reaches,</div>
+                    <div class="poem-line">and closest to the life I am still becoming.</div>
+                </div>
+
+                <div class="poem-stanza">
+                    <div class="poem-line">So this Valentine's Day, I won't promise you a perfect forever,</div>
+                    <div class="poem-line">I just know this, in every timeline, in every universe, in every reality,</div>
+                    <div class="poem-line">I would still find my way to you,</div>
+                    <div class="poem-line">beyond this life, beyond these stars, beyond whatever comes after us,</div>
+                    <div class="poem-line">I would still choose you… to be my Valentine again and again,</div>
+                    <div class="poem-line">and even if I were some other creature, in some unknown world,</div>
+                    <div class="poem-line">if I had a heart at all, it would still beat for you.</div>
+                </div>
+
+                <div class="final-message">
+                    Forever yours,<br>
+                    Your Valentine 💕
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Floating emojis
+        const foodieEmojis = ['🍕', '🍰', '🍜', '🍣', '🥟', '💄', '💋', '✨', '🌹', '🥐', '🧁', '🍓', '💅', '🌸', '🍱', '🧋', '💐', '🎀', '🐹', '🐹', '🐹'];
+        
+        function createFloatingEmojis() {
+            const container = document.getElementById('floatingContainer');
+            for (let i = 0; i < 20; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'floating-emoji';
+                emoji.textContent = foodieEmojis[Math.floor(Math.random() * foodieEmojis.length)];
+                emoji.style.left = Math.random() * 100 + '%';
+                emoji.style.top = Math.random() * 100 + '%';
+                emoji.style.animationDelay = Math.random() * 5 + 's';
+                emoji.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                container.appendChild(emoji);
+            }
+        }
+
+        createFloatingEmojis();
+
+        // Navigation
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById('step' + stepNumber).classList.add('active');
+        }
+
+        // Love Meter
+        const slider = document.getElementById('loveSlider');
+        const meterFill = document.getElementById('meterFill');
+        const meterEmoji = document.getElementById('meterEmoji');
+        const meterMessage = document.getElementById('meterMessage');
+
+        const messages = {
+            0: { text: "Move the slider! 👆", emoji: "😊" },
+            20: { text: "Getting warmer... 🥰", emoji: "😊" },
+            40: { text: "That's sweet! 💕", emoji: "🥰" },
+            60: { text: "Aww, I love you too! 💖", emoji: "😍" },
+            80: { text: "To the moon! 🚀💝", emoji: "🤩" },
+            100: { text: "TO INFINITY AND BEYOND! ✨🌟💫", emoji: "🥳" }
+        };
+
+        slider.oninput = function() {
+            const value = this.value;
+            meterFill.style.width = value + '%';
+            meterFill.textContent = value + '%';
+            
+            let currentMessage = messages[0];
+            for (let threshold in messages) {
+                if (value >= threshold) {
+                    currentMessage = messages[threshold];
+                }
+            }
+            
+            meterEmoji.textContent = currentMessage.emoji;
+            meterMessage.textContent = currentMessage.text;
+        };
+
+        // Runaway No Button
+        let escapeCount = 0;
+        const pleadingMessages = [
+            "Please? 🥺",
+            "Come on, I made this whole website! 💕",
+            "What if I promise you pasta? 🍝",
+            "I'll buy you that lip gloss you wanted! 💄",
+            "Pretty please with a cherry on top? 🍰",
+            "I'll take you to that dessert place! 🧁",
+            "That new fragrance? It's yours! ✨",
+            "Shopping date? Just say yes! 🍜",
+            "You're breaking my heart here... 💔",
+            "Brownie? Tiramisu? Name it! 🍣",
+            "Fine, I'll let you pick our next 10 dates! 🎀",
+            "ALL THE FOOD! Just say yes! 🍕🍰🍜",
+            "ALL THE MAKEUP ITEMS! Just say yes please 🥺"
+        ];
+
+        function runAway(event) {
+            // Prevent default touch behavior
+            if (event) {
+                event.preventDefault();
+            }
+            
+            const noBtn = document.getElementById('noBtn');
+            const container = noBtn.parentElement;
+            const containerRect = container.getBoundingClientRect();
+            
+            escapeCount++;
+            document.getElementById('escapeCount').textContent = escapeCount;
+            document.getElementById('escapeCounter').style.display = 'block';
+            
+            // Random position - adjusted for mobile screens
+            const isMobile = window.innerWidth <= 600;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            const maxX = containerRect.width - btnWidth - 20;
+            const maxY = containerRect.height - btnHeight - 20;
+            
+            let randomX = Math.random() * maxX;
+            let randomY = Math.random() * maxY;
+            
+            // Ensure button stays in bounds
+            randomX = Math.max(0, Math.min(randomX, maxX));
+            randomY = Math.max(0, Math.min(randomY, maxY));
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Update pleading text
+            const messageIndex = Math.min(escapeCount - 1, pleadingMessages.length - 1);
+            document.getElementById('pleadingText').textContent = pleadingMessages[messageIndex];
+            
+            // Make Yes button bigger
+            const yesButtons = document.querySelectorAll('#step3 .yes-btn');
+            yesButtons.forEach(btn => {
+                const currentScale = 1 + (escapeCount * 0.1);
+                btn.style.transform = `scale(${currentScale})`;
+            });
+        }
+
+        // Add touch event listener for mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // For mobile - run away when touched
+            noBtn.addEventListener('touchstart', function(e) {
+                runAway(e);
+            }, { passive: false });
+            
+            // For desktop - run away on hover
+            noBtn.addEventListener('mouseenter', function() {
+                runAway();
+            });
+        });
+
+        // Say Yes
+        function sayYes() {
+            createConfetti();
+            setTimeout(() => {
+                document.getElementById('finalEscapeCount').textContent = escapeCount;
+                document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
+                
+                // Generate verdict
+                let verdict = "";
+                if (escapeCount === 0) {
+                    verdict = "INSTANT LOVE ❤️";
+                } else if (escapeCount <= 3) {
+                    verdict = "QUICK SURRENDER 💕";
+                } else if (escapeCount <= 7) {
+                    verdict = "MODERATE RESISTANCE 😊";
+                } else if (escapeCount <= 15) {
+                    verdict = "LEGENDARY STUBBORNNESS 🏆";
+                } else {
+                    verdict = "OLYMPIC-LEVEL DODGER 🥇";
+                }
+                
+                document.getElementById('verdict').textContent = verdict;
+                nextStep(4);
+            }, 500);
+        }
+
+        // Confetti
+        function createConfetti() {
+            const colors = ['#f093fb', '#f5576c', '#ff1744', '#667eea', '#764ba2'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Animate poem lines
+        window.addEventListener('load', () => {
+            const poemLines = document.querySelectorAll('.poem-line');
+            poemLines.forEach((line, index) => {
+                line.style.animationDelay = (index * 0.1) + 's';
+            });
+        });
+    </script>
+</body>
+</html>
